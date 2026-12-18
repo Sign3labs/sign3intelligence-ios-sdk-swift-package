@@ -253,6 +253,51 @@ Sign3SDK.getInstance().setCaptureContext(
 
 <br>
 
+## Rule Action Dialog
+
+1. The Rule Action Dialog is a ready-made security dialog that the SDK builds from the **ruleAction** returned in the intelligence response. It warns the user, or restricts them from continuing, when a rule is triggered on the device.
+2. By default, the SDK shows its own default dialog. If you want the dialog to match your app theme use **createRuleActionDialog()** on the main thread with the IntelligenceResponse received in **onSuccess**, pass a **Sign3RuleActionDialogTheme**, and present the view controller it returns.
+3. A rule can have one of two actions:
+      - **Warning**: The user can skip the dialog and continue with the app flow.
+      - **Restricted**: The user cannot skip the dialog, and the app is closed 5 seconds after the dialog is shown. This duration is configurable; contact the Sign3 team to change it.
+
+### For Swift
+``` swift
+let theme = Sign3RuleActionDialogTheme()
+theme.surfaceColor = .white
+theme.titleColor = UIColor(red: 0x23 / 255, green: 0x23 / 255, blue: 0x23 / 255, alpha: 1)
+theme.messageColor = UIColor(red: 0x2C / 255, green: 0x2C / 255, blue: 0x2C / 255, alpha: 1)
+theme.appTileColor = UIColor(red: 0xF7 / 255, green: 0xF8 / 255, blue: 0xF9 / 255, alpha: 1)
+theme.restrictedColor = UIColor(red: 0xF4 / 255, green: 0x43 / 255, blue: 0x36 / 255, alpha: 1)
+theme.warningColor = UIColor(red: 0x62 / 255, green: 0x00 / 255, blue: 0xEE / 255, alpha: 1)
+theme.restrictedButtonTextColor = .white
+theme.warningButtonTextColor = .black
+
+if let dialog = Sign3SDK.getInstance().createRuleActionDialog(response: response, theme: theme) {
+    present(dialog, animated: true)
+}
+```
+
+### For Objective-C
+``` objective-c
+Sign3RuleActionDialogTheme *theme = [[Sign3RuleActionDialogTheme alloc] init];
+theme.surfaceColor = [UIColor secondarySystemBackgroundColor];
+theme.titleColor = [UIColor labelColor];
+theme.messageColor = [UIColor secondaryLabelColor];
+theme.restrictedColor = [UIColor systemRedColor];
+theme.warningColor = [UIColor systemOrangeColor];
+theme.restrictedButtonTextColor = [UIColor whiteColor];
+theme.warningButtonTextColor = [UIColor whiteColor];
+
+UIViewController *dialog = [[Sign3SDK getInstance] createRuleActionDialogWithResponse:response
+                                                                                theme:theme];
+if (dialog) {
+    [self presentViewController:dialog animated:YES completion:nil];
+}
+```
+
+<br>
+
 ## Fetch Device Intelligence Result
 
 1. To fetch the device intelligence data refer to the following code snippet.
