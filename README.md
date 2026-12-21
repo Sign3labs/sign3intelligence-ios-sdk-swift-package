@@ -159,6 +159,31 @@ if #available(iOS 15.0, *) {
 
 <br>
 
+## Screen Capture Protection
+
+  1. Use **protectScreenCapture()** to keep a screen out of screenshots and screen recordings. Pass the view controller of the screen you want to protect. Protection applies only while that screen is showing. Other screens of your app are
+  not affected.
+  2. Use **stopScreenCaptureProtection()** with the same view controller to remove the protection.
+
+  ### For Swift
+  ``` swift
+  // Start protecting this screen
+  Sign3SDK.getInstance().protectScreenCapture(self)
+
+  // Stop protecting this screen
+  Sign3SDK.getInstance().stopScreenCaptureProtection(self)
+  ```
+  ### For Objective-C
+  ``` objective-c
+  // Start protecting this screen
+  [[Sign3SDK getInstance] protectScreenCapture:self];
+
+  // Stop protecting this screen
+  [[Sign3SDK getInstance] stopScreenCaptureProtection:self];
+  ```
+
+<br>
+
 ## Behavioural Biometrics
 The Behavioural biometrics feature measures how a user interacts with your app and returns behavioural insights you
 can act on — drift between the same user's sessions, differences across distinct users, typing rhythm, typing
