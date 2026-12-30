@@ -431,6 +431,7 @@ if #available(iOS 15.0, *) {
     "deviceMeta": {
         "cpuType": "ARM64 CPU",
         "product": "iPhone 7""iOSVersion": "18.2",
+        "iOSVersion": "18.2",
         "totalRAM": "9.42 GB",
         "brand": "Apple",
         "model": "iPhone",
@@ -439,7 +440,7 @@ if #available(iOS 15.0, *) {
         "storageTotal": "494384795648"
     },
     "ruleAction": {
-        "action": "WARN",
+        "action": "warning/restricted",
         "name": "VPN enabled",
         "description": "A VPN connection was detected on this device.",
         "message": "For security reasons, please disable your VPN and try again."
