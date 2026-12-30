@@ -2,7 +2,7 @@
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
-let version = "1.1.10"
+let version = "1.2.0"
 let package = Package(
     name: "Sign3Intelligence",
     products: [
@@ -14,7 +14,7 @@ let package = Package(
         .binaryTarget(
             name: "Sign3Intelligence",
             url: "https://cdn.sign3.in/mobile-sdk/ios/intelligence/v\(version)/Sign3Intelligence.xcframework.zip",
-            checksum: "4cbc79c1f6974af46147a7ebb75221e6c1a4c6f4294a210b1e69b06b9b85bf49"
+            checksum: "b3df031ca44c7f65c44c3df56fa4fe8f47877a389c639646c1e1939ad212305e"
         )
     ]
 )
